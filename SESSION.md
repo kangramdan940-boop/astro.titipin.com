@@ -56,7 +56,7 @@ products, categories, faqs, testimonials, site-config, steps, events, user, cart
 
 ## WA Number
 
-All pages use `siteConfig.waNumber` from `site-config.json` (currently placeholder `62812126357645`)
+All pages use `siteConfig.waNumber` from `site-config.json` (currently placeholder `6282126357645`)
 
 ## Missing (for next session)
 

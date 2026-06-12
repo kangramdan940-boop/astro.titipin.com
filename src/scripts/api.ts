@@ -1,6 +1,6 @@
 // src/scripts/api.ts — Centralized API service for Titipin frontend
 
-export const API_BASE = 'http://localhost:8001/api';
+export const API_BASE = 'https://api.titipin.com/api';
 
 function getToken(): string | null {
   return localStorage.getItem('titipin-token');

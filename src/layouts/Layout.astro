@@ -190,7 +190,7 @@ const currentPath = Astro.url.pathname;
       // Save to API if logged in
       if (token && productId) {
         try {
-          await fetch('http://localhost:8001/api/cart', {
+          await fetch('https://api.titipin.com/api/cart', {
             method: 'POST',
             headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({ product_id: parseInt(productId), quantity: 1 }),

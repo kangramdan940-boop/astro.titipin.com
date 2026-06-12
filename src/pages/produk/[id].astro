@@ -14,7 +14,7 @@ let isApi = false;
 // If not in static, fetch from API
 if (!product) {
   try {
-    const res = await fetch(`http://localhost:8001/api/products/${id}`);
+    const res = await fetch(`https://api.titipin.com/api/products/${id}`);
     if (res.ok) {
       const json = await res.json();
       product = json.data || json;

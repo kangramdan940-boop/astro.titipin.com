@@ -54,7 +54,7 @@ import { siteConfig, formatPrice, getWaLink } from '../data/products';
   <script define:vars={{ waNumber: siteConfig.waNumber }}>
     const fmt = (n) => 'Rp ' + n.toLocaleString('id-ID');
     const token = localStorage.getItem('titipin-token');
-    const API = 'http://localhost:8001/api';
+    const API = 'https://api.titipin.com/api';
 
     function getFee(price) {
       if (price < 500000) return 50000;
