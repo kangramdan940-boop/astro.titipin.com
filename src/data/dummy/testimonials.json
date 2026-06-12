@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "Kak Rina",
+    "city": "Surabaya",
+    "rating": 5,
+    "text": "Barang sampai sesuai, ada foto struk juga. Trusted banget! Hemat ratusan ribu.",
+    "initial": "R",
+    "gradient": "from-cyan-400 to-teal-500"
+  },
+  {
+    "id": 2,
+    "name": "Kak Doni",
+    "city": "Makassar",
+    "rating": 5,
+    "text": "Hemat banget beli laptop dari PRJ. Gak perlu ke Jakarta, tinggal duduk manis.",
+    "initial": "D",
+    "gradient": "from-amber-400 to-orange-500"
+  },
+  {
+    "id": 3,
+    "name": "Kak Sari",
+    "city": "Medan",
+    "rating": 5,
+    "text": "Respon cepat, packing rapi, harga transparan. Sudah order 3x!",
+    "initial": "S",
+    "gradient": "from-violet-400 to-purple-500"
+  }
+]

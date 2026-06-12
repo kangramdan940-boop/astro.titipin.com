@@ -1,0 +1,156 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Katalog PRJ 2026 — Titipin">
+  <section class="pt-28 pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="mb-10">
+        <span class="inline-block bg-gradient-to-r from-primary to-primary-dark text-white text-xs font-bold px-4 py-1.5 rounded-full mb-4 shadow-sm">KATALOG</span>
+        <h1 class="text-3xl md:text-4xl font-bold">PRJ Jakarta Fair 2026</h1>
+        <p class="text-slate-500 mt-2 text-sm">Klik produk untuk lihat detail & video.</p>
+      </div>
+
+      <!-- Filter -->
+      <div class="flex flex-wrap gap-2 mb-10" id="filter-bar"></div>
+
+      <!-- Shimmer -->
+      <div id="skeleton" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div class="glass rounded-2xl overflow-hidden"><div class="shimmer h-44 w-full"></div><div class="p-4 space-y-2"><div class="shimmer h-4 w-3/4"></div><div class="shimmer h-5 w-1/2"></div><div class="shimmer h-3 w-1/3"></div></div></div>
+        <div class="glass rounded-2xl overflow-hidden"><div class="shimmer h-44 w-full"></div><div class="p-4 space-y-2"><div class="shimmer h-4 w-3/4"></div><div class="shimmer h-5 w-1/2"></div><div class="shimmer h-3 w-1/3"></div></div></div>
+        <div class="glass rounded-2xl overflow-hidden"><div class="shimmer h-44 w-full"></div><div class="p-4 space-y-2"><div class="shimmer h-4 w-3/4"></div><div class="shimmer h-5 w-1/2"></div><div class="shimmer h-3 w-1/3"></div></div></div>
+        <div class="glass rounded-2xl overflow-hidden"><div class="shimmer h-44 w-full"></div><div class="p-4 space-y-2"><div class="shimmer h-4 w-3/4"></div><div class="shimmer h-5 w-1/2"></div><div class="shimmer h-3 w-1/3"></div></div></div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 hidden"></div>
+
+      <!-- Empty -->
+      <div id="empty" class="hidden text-center py-16">
+        <span class="text-4xl block mb-3">📭</span>
+        <p class="text-slate-400">Tidak ada produk ditemukan</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const API = 'http://localhost:8001/api';
+    const fmt = (n: number) => 'Rp ' + n.toLocaleString('id-ID');
+    let allProducts: any[] = [];
+    let categories: any[] = [];
+
+    async function init() {
+      const [prodRes, catRes] = await Promise.all([
+        fetch(`${API}/products?per_page=50`),
+        fetch(`${API}/categories`),
+      ]);
+      const prodData = await prodRes.json();
+      allProducts = prodData.data || prodData;
+      categories = await catRes.json();
+
+      renderFilters();
+      renderProducts(allProducts);
+      document.getElementById('skeleton')!.classList.add('hidden');
+      document.getElementById('product-grid')!.classList.remove('hidden');
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById('filter-bar')!;
+      const tabs = [{ slug: '', name: 'Semua' }, ...categories.map((c: any) => ({ slug: c.slug, name: c.name }))];
+      bar.innerHTML = tabs.map(t =>
+        `<button class="filter-btn text-sm px-5 py-2 rounded-full font-medium border transition ${!t.slug ? 'active bg-gradient-to-r from-primary to-primary-dark text-white shadow-sm border-transparent' : 'border-slate-200 text-slate-500 hover:border-primary bg-white/60'}" data-filter="${t.slug}">${t.name}</button>`
+      ).join('');
+
+      bar.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          bar.querySelectorAll('.filter-btn').forEach(b => {
+            b.className = 'filter-btn text-sm px-5 py-2 rounded-full font-medium border transition border-slate-200 text-slate-500 hover:border-primary bg-white/60';
+          });
+          btn.className = 'filter-btn text-sm px-5 py-2 rounded-full font-medium border transition active bg-gradient-to-r from-primary to-primary-dark text-white shadow-sm border-transparent';
+          const slug = (btn as HTMLElement).dataset.filter;
+          const filtered = slug ? allProducts.filter((p: any) => p.category?.slug === slug) : allProducts;
+          renderProducts(filtered);
+        });
+      });
+    }
+
+    function renderProducts(products: any[]) {
+      const grid = document.getElementById('product-grid')!;
+      const empty = document.getElementById('empty')!;
+
+      if (products.length === 0) {
+        grid.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.classList.remove('hidden');
+
+      grid.innerHTML = products.map(p => {
+        const discount = Math.round(((p.original_price - p.price) / p.original_price) * 100);
+        return `
+          <div class="group relative glass rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+            <a href="/produk/${p.slug}" class="block">
+              <div class="relative h-36 sm:h-44 bg-gradient-to-br ${p.gradient || 'from-primary to-primary-dark'} flex items-center justify-center overflow-hidden">
+                <span class="text-5xl sm:text-6xl group-hover:scale-110 transition-transform duration-300">${p.emoji || '📦'}</span>
+                <span class="absolute top-2 right-2 bg-white/90 backdrop-blur text-red-600 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">-${discount}%</span>
+                ${p.video_url ? '<span class="absolute bottom-2 left-2 bg-white/90 backdrop-blur text-[10px] font-medium px-2 py-0.5 rounded-full text-slate-600">🎥 Video</span>' : ''}
+              </div>
+              <div class="p-3 sm:p-4 pb-1">
+                <h3 class="font-semibold text-xs sm:text-sm mb-1 line-clamp-2 group-hover:text-primary transition-colors">${p.name}</h3>
+                <p class="text-primary font-bold text-sm sm:text-base">${fmt(p.price)}</p>
+                <p class="text-[10px] sm:text-xs text-slate-400 line-through">${fmt(p.original_price)}</p>
+              </div>
+            </a>
+            <div class="px-3 sm:px-4 pb-3 sm:pb-4 pt-2">
+              <button class="add-to-cart w-full flex items-center justify-center gap-1.5 bg-gradient-to-r from-primary to-primary-dark text-white text-xs sm:text-sm font-semibold py-2.5 rounded-xl shadow-md shadow-primary/20 hover:shadow-primary/30 hover:scale-[1.02] active:scale-95 transition-all"
+                data-id="${p.id}" data-name="${p.name}" data-price="${p.price}" data-emoji="${p.emoji || '📦'}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                Keranjang
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      // Re-bind add-to-cart buttons
+      grid.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const el = btn as HTMLElement;
+          const token = localStorage.getItem('titipin-token');
+          const item = { id: 'cart-' + Date.now(), productId: el.dataset.id, name: el.dataset.name, price: parseInt(el.dataset.price || '0'), emoji: el.dataset.emoji, quantity: 1 };
+
+          // API call if logged in
+          if (token && el.dataset.id) {
+            fetch(`${API}/cart`, { method: 'POST', headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ product_id: parseInt(el.dataset.id!), quantity: 1 }) }).catch(() => {});
+          }
+
+          // localStorage
+          const cart = JSON.parse(localStorage.getItem('titipin-cart') || '[]');
+          const existing = cart.find((c: any) => c.productId === item.productId);
+          if (existing) existing.quantity++; else cart.push(item);
+          localStorage.setItem('titipin-cart', JSON.stringify(cart));
+
+          // Badge
+          const count = cart.reduce((s: number, i: any) => s + (i.quantity || 1), 0);
+          document.querySelectorAll('[data-cart-count]').forEach(b => { b.textContent = String(count); (b as HTMLElement).classList.remove('hidden'); });
+
+          // Feedback
+          const orig = el.innerHTML;
+          el.innerHTML = '<span>✓</span> Ditambahkan!';
+          el.classList.add('opacity-75');
+          setTimeout(() => { el.innerHTML = orig; el.classList.remove('opacity-75'); }, 1200);
+
+          // Toast
+          const toast = document.getElementById('toast')!;
+          toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+          toast.classList.add('opacity-100', 'translate-y-0');
+          setTimeout(() => { toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none'); toast.classList.remove('opacity-100', 'translate-y-0'); }, 2500);
+        });
+      });
+    }
+
+    init();
+  </script>
+</Layout>

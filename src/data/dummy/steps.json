@@ -1,0 +1,44 @@
+[
+  {
+    "step": 1,
+    "title": "Chat & Pilih Barang",
+    "description": "Hubungi kami via WhatsApp, kasih tau barang yang mau dititipin.",
+    "details": [
+      "Nama produk / brand",
+      "Spesifikasi (warna, ukuran, varian)",
+      "Budget maksimal",
+      "Kota tujuan pengiriman"
+    ],
+    "gradient": "from-cyan-500 to-teal-500"
+  },
+  {
+    "step": 2,
+    "title": "Terima Invoice & Bayar",
+    "description": "Kami kirim breakdown biaya lengkap. Transfer full payment.",
+    "details": [
+      "Harga barang",
+      "Fee jastip (5-10%)",
+      "Ongkir sesuai ekspedisi",
+      "Asuransi (wajib > Rp 1jt)"
+    ],
+    "gradient": "from-amber-500 to-orange-500"
+  },
+  {
+    "step": 3,
+    "title": "Kami Belikan",
+    "description": "Langsung ke PRJ/lokasi. Anda terima bukti pembelian.",
+    "details": [
+      "Foto struk pembelian",
+      "Foto barang",
+      "Video (by request)"
+    ],
+    "gradient": "from-violet-500 to-purple-500"
+  },
+  {
+    "step": 4,
+    "title": "Packing & Kirim",
+    "description": "Dipacking aman, kirim via ekspedisi pilihan, resi via WA.",
+    "details": [],
+    "gradient": "from-emerald-500 to-green-500"
+  }
+]

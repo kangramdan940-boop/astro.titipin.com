@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Riwayat Pesanan — Titipin">
+  <section class="pt-24 pb-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold">📋 Riwayat Pesanan</h1>
+          <p class="text-slate-500 text-sm mt-1" id="order-count">Memuat...</p>
+        </div>
+        <a href="/akun" class="text-sm text-primary font-medium hover:underline">← Akun</a>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex gap-2 overflow-x-auto pb-2 mb-6 -mx-4 px-4 sm:mx-0 sm:px-0" id="order-tabs">
+        <button class="order-tab shrink-0 text-xs font-semibold px-4 py-2 rounded-full bg-gradient-to-r from-primary to-primary-dark text-white shadow-sm" data-tab="">Semua</button>
+        <button class="order-tab shrink-0 text-xs font-semibold px-4 py-2 rounded-full glass text-slate-500" data-tab="processing">Diproses</button>
+        <button class="order-tab shrink-0 text-xs font-semibold px-4 py-2 rounded-full glass text-slate-500" data-tab="buying">Dibeli</button>
+        <button class="order-tab shrink-0 text-xs font-semibold px-4 py-2 rounded-full glass text-slate-500" data-tab="packing">Packing</button>
+        <button class="order-tab shrink-0 text-xs font-semibold px-4 py-2 rounded-full glass text-slate-500" data-tab="shipping">Dikirim</button>
+        <button class="order-tab shrink-0 text-xs font-semibold px-4 py-2 rounded-full glass text-slate-500" data-tab="delivered">Selesai</button>
+        <button class="order-tab shrink-0 text-xs font-semibold px-4 py-2 rounded-full glass text-slate-500" data-tab="cancelled">Batal</button>
+      </div>
+
+      <!-- Loading -->
+      <div id="orders-loading" class="space-y-3">
+        <div class="shimmer h-24 rounded-2xl"></div>
+        <div class="shimmer h-24 rounded-2xl"></div>
+        <div class="shimmer h-24 rounded-2xl"></div>
+      </div>
+
+      <!-- List -->
+      <div id="orders-list" class="space-y-3 hidden"></div>
+
+      <!-- Empty -->
+      <div id="orders-empty" class="hidden text-center py-16">
+        <span class="text-4xl mb-3 block">📭</span>
+        <p class="text-slate-400 text-sm">Tidak ada pesanan</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { api, isLoggedIn } from '../scripts/api';
+
+    if (!isLoggedIn()) { window.location.href = '/login'; }
+
+    const fmt = (n: number) => 'Rp ' + n.toLocaleString('id-ID');
+    const statusLabels: Record<string, string> = { processing: 'Diproses', buying: 'Dibeli', packing: 'Packing', shipping: 'Dikirim', delivered: 'Selesai', cancelled: 'Batal' };
+    const statusColors: Record<string, string> = { processing: 'bg-blue-100 text-blue-600', buying: 'bg-violet-100 text-violet-600', packing: 'bg-amber-100 text-amber-600', shipping: 'bg-red-100 text-primary', delivered: 'bg-emerald-100 text-emerald-600', cancelled: 'bg-red-100 text-red-600' };
+
+    async function loadOrders(status = '') {
+      document.getElementById('orders-loading')!.classList.remove('hidden');
+      document.getElementById('orders-list')!.classList.add('hidden');
+      document.getElementById('orders-empty')!.classList.add('hidden');
+
+      const res = await api.getOrders(status || undefined);
+      const data = await res.json();
+      const orders = data.data || data;
+
+      document.getElementById('orders-loading')!.classList.add('hidden');
+      document.getElementById('order-count')!.textContent = `${orders.length} pesanan`;
+
+      if (orders.length === 0) {
+        document.getElementById('orders-empty')!.classList.remove('hidden');
+        return;
+      }
+
+      const listEl = document.getElementById('orders-list')!;
+      listEl.innerHTML = orders.map((order: any) => `
+        <div class="glass rounded-2xl p-4 sm:p-5 shadow-sm">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="font-semibold text-sm">${order.order_number}</p>
+              <p class="text-xs text-slate-400">${order.created_at?.slice(0, 10)}</p>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${statusColors[order.status] || ''}">${statusLabels[order.status] || order.status}</span>
+          </div>
+          <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-100/50">
+            <span class="font-bold text-sm text-primary">${fmt(order.total)}</span>
+            ${order.resi ? `<span class="text-xs text-slate-400 font-mono">${order.ekspedisi}: ${order.resi}</span>` : '<span class="text-xs text-slate-400">—</span>'}
+          </div>
+        </div>
+      `).join('');
+      listEl.classList.remove('hidden');
+    }
+
+    // Tab filter
+    document.querySelectorAll('.order-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.order-tab').forEach(t => {
+          t.classList.remove('bg-gradient-to-r', 'from-primary', 'to-primary-dark', 'text-white', 'shadow-sm');
+          t.classList.add('glass', 'text-slate-500');
+        });
+        tab.classList.add('bg-gradient-to-r', 'from-primary', 'to-primary-dark', 'text-white', 'shadow-sm');
+        tab.classList.remove('glass', 'text-slate-500');
+        loadOrders((tab as HTMLElement).dataset.tab || '');
+      });
+    });
+
+    loadOrders();
+  </script>
+</Layout>

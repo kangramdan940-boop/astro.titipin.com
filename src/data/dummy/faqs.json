@@ -1,0 +1,37 @@
+[
+  {
+    "category": "Umum",
+    "items": [
+      { "q": "Titipin itu apa?", "a": "Titipin adalah jasa titip belanja dari PRJ Jakarta Fair dan event-event di Jabodetabek ke seluruh Indonesia. Kami belikan barang yang Anda mau, kirimkan ke alamat Anda." },
+      { "q": "Siapa di balik Titipin?", "a": "Tim yang sama dengan jajanemas.com — sudah dipercaya 30 miliar+ transaksi emas dalam 5 bulan." },
+      { "q": "Bisa titip beli apa saja?", "a": "Elektronik, gadget, fashion, sepatu, skincare, peralatan rumah tangga, produk UMKM, dan semua yang tersedia di PRJ/event." }
+    ]
+  },
+  {
+    "category": "Order & Pembayaran",
+    "items": [
+      { "q": "Bagaimana cara order?", "a": "Chat WA → pilih barang → terima invoice → transfer → kami belikan & kirimkan." },
+      { "q": "Harus bayar full di depan?", "a": "Ya. Full payment sebelum pembelian untuk menjamin order pasti diproses." },
+      { "q": "Bayar ke mana?", "a": "Transfer bank (BCA, Mandiri, BRI) atau e-wallet (DANA, OVO, GoPay). Detail dikirim saat invoice." },
+      { "q": "Berapa fee jastipnya?", "a": "Mulai Rp 50.000 (barang < 500rb). Barang lebih mahal: 5-10% tergantung harga." },
+      { "q": "Kalau harga berbeda dari estimasi?", "a": "Lebih murah → selisih di-refund. Lebih mahal > Rp 50rb → kami konfirmasi dulu." }
+    ]
+  },
+  {
+    "category": "Pengiriman",
+    "items": [
+      { "q": "Kirim pakai ekspedisi apa?", "a": "JNE, J&T, SiCepat, AnterAja, Ninja Express — bisa request." },
+      { "q": "Berapa lama sampai?", "a": "Reguler 2-5 hari, express 1-2 hari setelah barang dibeli." },
+      { "q": "Bagaimana kalau barang rusak saat kirim?", "a": "Asuransi wajib untuk barang > Rp 1jt. Kami bantu proses klaim." }
+    ]
+  },
+  {
+    "category": "Garansi & Refund",
+    "items": [
+      { "q": "Bagaimana kalau barang sold out?", "a": "Kami hubungi → pilih alternatif, tunggu restock, atau refund full (H+1)." },
+      { "q": "Bisa cancel order?", "a": "Sebelum dibeli → refund - admin 5%. Setelah dibeli → non-refundable." },
+      { "q": "Bagaimana saya tahu barang benar dibeli?", "a": "Foto struk + foto barang via WA. Video call available untuk order > Rp 5jt." },
+      { "q": "Barang dapat garansi?", "a": "Sesuai ketentuan booth/brand. Struk asli selalu disertakan." }
+    ]
+  }
+]

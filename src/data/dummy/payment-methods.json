@@ -1,0 +1,8 @@
+[
+  { "id": "bca", "name": "BCA", "type": "bank", "number": "1234567890", "holder": "PT Titipin Indonesia" },
+  { "id": "mandiri", "name": "Mandiri", "type": "bank", "number": "0987654321", "holder": "PT Titipin Indonesia" },
+  { "id": "bri", "name": "BRI", "type": "bank", "number": "1122334455", "holder": "PT Titipin Indonesia" },
+  { "id": "dana", "name": "DANA", "type": "ewallet", "number": "081234567890", "holder": "" },
+  { "id": "ovo", "name": "OVO", "type": "ewallet", "number": "081234567890", "holder": "" },
+  { "id": "gopay", "name": "GoPay", "type": "ewallet", "number": "081234567890", "holder": "" }
+]

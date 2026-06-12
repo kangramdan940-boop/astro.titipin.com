@@ -1,0 +1,231 @@
+---
+import '../styles/global.css'
+import { siteConfig, getWaLink } from '../data/products';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = siteConfig.description } = Astro.props;
+const WA_NUMBER = siteConfig.waNumber;
+const currentPath = Astro.url.pathname;
+---
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="font-sans text-slate-800 overflow-x-hidden antialiased">
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass-strong shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2">
+        <img src="/logotype.png" alt="Titipin" class="h-8" />
+      </a>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="/" class={`text-sm font-medium transition ${currentPath === '/' ? 'text-primary' : 'text-slate-500 hover:text-primary'}`}>Beranda</a>
+        <a href="/katalog" class={`text-sm font-medium transition ${currentPath === '/katalog' || currentPath === '/katalog/' ? 'text-primary' : 'text-slate-500 hover:text-primary'}`}>Katalog</a>
+        <a href="/cara-order" class={`text-sm font-medium transition ${currentPath === '/cara-order' || currentPath === '/cara-order/' ? 'text-primary' : 'text-slate-500 hover:text-primary'}`}>Cara Order</a>
+        <a href="/kalkulator" class={`text-sm font-medium transition ${currentPath === '/kalkulator' || currentPath === '/kalkulator/' ? 'text-primary' : 'text-slate-500 hover:text-primary'}`}>Kalkulator</a>
+        <a href="/faq" class={`text-sm font-medium transition ${currentPath === '/faq' || currentPath === '/faq/' ? 'text-primary' : 'text-slate-500 hover:text-primary'}`}>FAQ</a>
+        <a href="/cart" class="relative p-2 text-slate-400 hover:text-primary transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+          <span data-cart-count class="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+        </a>
+        <!-- Logged out: Login button -->
+        <a href="/login" id="nav-login-btn" class="hidden bg-primary text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:scale-105 transition-all">Masuk</a>
+        <!-- Logged in: Avatar -->
+        <a href="/akun" id="nav-avatar" class="hidden w-9 h-9 bg-primary rounded-full flex items-center justify-center text-white text-xs font-bold shadow-md shadow-primary/20 hover:scale-110 transition-transform"></a>
+      </div>
+      <div class="flex items-center gap-2 md:hidden">
+        <a href="/cart" class="relative p-2 text-slate-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+          <span data-cart-count class="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+        </a>
+        <button id="menu-toggle" class="p-2" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/40 glass px-4 py-3 space-y-1">
+      <a href="/" class={`block py-2.5 px-3 text-sm rounded-lg ${currentPath === '/' ? 'bg-red-50 text-primary font-semibold' : 'hover:bg-slate-50'}`}>Beranda</a>
+      <a href="/katalog" class={`block py-2.5 px-3 text-sm rounded-lg ${currentPath === '/katalog' || currentPath === '/katalog/' ? 'bg-red-50 text-primary font-semibold' : 'hover:bg-slate-50'}`}>Katalog</a>
+      <a href="/cara-order" class={`block py-2.5 px-3 text-sm rounded-lg ${currentPath === '/cara-order' || currentPath === '/cara-order/' ? 'bg-red-50 text-primary font-semibold' : 'hover:bg-slate-50'}`}>Cara Order</a>
+      <a href="/kalkulator" class={`block py-2.5 px-3 text-sm rounded-lg ${currentPath === '/kalkulator' || currentPath === '/kalkulator/' ? 'bg-red-50 text-primary font-semibold' : 'hover:bg-slate-50'}`}>Kalkulator</a>
+      <a href="/faq" class={`block py-2.5 px-3 text-sm rounded-lg ${currentPath === '/faq' || currentPath === '/faq/' ? 'bg-red-50 text-primary font-semibold' : 'hover:bg-slate-50'}`}>FAQ</a>
+      <!-- Mobile: Logged out -->
+      <a href="/login" id="mobile-login-btn" class="hidden block bg-primary text-white text-sm font-semibold px-4 py-2.5 rounded-full text-center mt-2">Masuk</a>
+      <!-- Mobile: Logged in -->
+      <a href="/akun" id="mobile-avatar-btn" class="hidden flex items-center gap-3 py-2.5 px-3 text-sm rounded-lg hover:bg-slate-50">
+        <span id="mobile-avatar-initial" class="w-7 h-7 bg-primary rounded-full flex items-center justify-center text-white text-xs font-bold"></span>
+        <span id="mobile-avatar-name">Akun Saya</span>
+      </a>
+    </div>
+  </nav>
+
+  <main>
+    <slot />
+  </main>
+
+  <!-- Footer -->
+  <footer class="backdrop-blur-xl bg-slate-900/90 text-white py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid sm:grid-cols-3 gap-8 mb-8">
+        <div>
+          <h3 class="text-lg font-black text-primary mb-3">titipin</h3>
+          <p class="text-sm text-slate-400">Jasa titip belanja terpercaya dari Jabodetabek ke seluruh Indonesia.</p>
+        </div>
+        <div>
+          <h4 class="font-medium text-sm mb-3">Navigasi</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="/" class="hover:text-white transition">Beranda</a></li>
+            <li><a href="/katalog" class="hover:text-white transition">Katalog</a></li>
+            <li><a href="/cara-order" class="hover:text-white transition">Cara Order</a></li>
+            <li><a href="/faq" class="hover:text-white transition">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-medium text-sm mb-3">Kontak</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a target="_blank" rel="noopener" href={`https://wa.me/${WA_NUMBER}`} class="hover:text-white transition">📱 WhatsApp</a></li>
+            <li><a href="https://instagram.com/titipin.id" class="hover:text-white transition">📷 @titipin.id</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-slate-800 pt-6 text-center text-xs text-slate-500">© 2026 Titipin. Part of Jajan ecosystem.</div>
+    </div>
+  </footer>
+
+  <!-- Floating WA -->
+  <a target="_blank" rel="noopener" href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Titipin! Saya mau titip beli: ")}`} class="fixed bottom-5 right-5 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30 hover:scale-110 transition-all z-50" aria-label="Chat WhatsApp">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 glass-strong px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 opacity-0 translate-y-4 transition-all duration-300 z-[60] pointer-events-none">
+    <span class="text-lg">✅</span>
+    <span class="text-sm font-medium">Ditambahkan ke keranjang!</span>
+    <a href="/cart" class="text-xs font-semibold text-primary hover:underline ml-2 pointer-events-auto">Lihat</a>
+  </div>
+
+  <!-- Page loader bar -->
+  <div id="page-loader"></div>
+
+  <script>
+    // Mobile menu
+    document.getElementById('menu-toggle')?.addEventListener('click', () => {
+      document.getElementById('mobile-menu')?.classList.toggle('hidden');
+    });
+
+    // Auth state in navbar
+    const authToken = localStorage.getItem('titipin-token');
+    const authUser = JSON.parse(localStorage.getItem('titipin-user') || 'null');
+    if (authToken && authUser) {
+      const initial = (authUser.name || 'U').charAt(0).toUpperCase();
+      // Desktop
+      document.getElementById('nav-avatar')!.textContent = initial;
+      document.getElementById('nav-avatar')!.classList.remove('hidden');
+      document.getElementById('nav-avatar')!.classList.add('flex');
+      // Mobile
+      document.getElementById('mobile-avatar-btn')!.classList.remove('hidden');
+      document.getElementById('mobile-avatar-initial')!.textContent = initial;
+      document.getElementById('mobile-avatar-name')!.textContent = authUser.name || 'Akun Saya';
+    } else {
+      document.getElementById('nav-login-btn')!.classList.remove('hidden');
+      document.getElementById('mobile-login-btn')!.classList.remove('hidden');
+    }
+
+    // Cart badge from localStorage
+    const localCart = JSON.parse(localStorage.getItem('titipin-cart') || '[]');
+    const cartCount = localCart.reduce((sum: number, item: any) => sum + (item.quantity || 1), 0);
+    document.querySelectorAll('[data-cart-count]').forEach(badge => {
+      const el = badge as HTMLElement;
+      if (cartCount > 0) {
+        el.textContent = String(cartCount);
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    });
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('section').forEach(s => { s.classList.add('fade-in'); observer.observe(s); });
+
+    // Page transition loading bar
+    const loader = document.getElementById('page-loader');
+    document.querySelectorAll('a[href^="/"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = (link as HTMLAnchorElement).getAttribute('href');
+        if (href && href !== window.location.pathname) {
+          e.preventDefault();
+          loader?.classList.add('active');
+          setTimeout(() => { window.location.href = href; }, 150);
+        }
+      });
+    });
+
+    // Add to cart (event delegation — works for dynamically added buttons)
+    document.body.addEventListener('click', async (e) => {
+      const el = (e.target as HTMLElement).closest('.add-to-cart') as HTMLElement;
+      if (!el) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      const token = localStorage.getItem('titipin-token');
+      const productId = el.dataset.id;
+
+      // Save to API if logged in
+      if (token && productId) {
+        try {
+          await fetch('http://localhost:8001/api/cart', {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ product_id: parseInt(productId), quantity: 1 }),
+          });
+        } catch {}
+      }
+
+      // Always save to localStorage too (for badge + offline)
+      const item = { id: 'cart-' + Date.now(), productId, name: el.dataset.name, price: parseInt(el.dataset.price || '0'), emoji: el.dataset.emoji, quantity: 1 };
+      const cart = JSON.parse(localStorage.getItem('titipin-cart') || '[]');
+      const existing = cart.find((c: any) => c.productId === item.productId);
+      if (existing) { existing.quantity++; } else { cart.push(item); }
+      localStorage.setItem('titipin-cart', JSON.stringify(cart));
+
+      // Update badge
+      document.querySelectorAll('[data-cart-count]').forEach(b => {
+        b.textContent = cart.length.toString();
+        (b as HTMLElement).classList.remove('hidden');
+      });
+
+      // Button feedback
+      const originalText = el.innerHTML;
+      el.innerHTML = '<span>✓</span> Ditambahkan!';
+      el.classList.add('opacity-75');
+      setTimeout(() => { el.innerHTML = originalText; el.classList.remove('opacity-75'); }, 1200);
+
+      // Toast
+      const toast = document.getElementById('toast')!;
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    });
+  </script>
+</body>
+</html>

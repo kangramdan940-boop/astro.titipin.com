@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../data/products';
+---
+
+<Layout title="FAQ — Titipin">
+  <section class="pt-28 pb-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <span class="inline-block bg-gradient-to-r from-violet-500 to-purple-500 text-white text-xs font-bold px-4 py-1.5 rounded-full mb-4 shadow-sm">FAQ</span>
+      <h1 class="text-3xl md:text-4xl font-bold mb-12">Pertanyaan Umum</h1>
+      <div id="faq-content"></div>
+
+      <div class="relative bg-gradient-to-br from-red-50 to-rose-50 border border-red-200 rounded-3xl p-10 text-center mt-12">
+        <h3 class="font-bold text-xl mb-2">Masih ada pertanyaan?</h3>
+        <p class="text-slate-500 text-sm mb-6">Chat kami langsung, fast response!</p>
+        <a target="_blank" rel="noopener" href={`https://wa.me/${siteConfig.waNumber}?text=${encodeURIComponent("Halo Titipin! Saya mau tanya: ")}`} class="inline-flex items-center gap-2 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold px-6 py-3 rounded-full shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:scale-[1.02] transition-all">Chat WhatsApp →</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Load FAQ from API or fallback to static
+    const API = 'http://localhost:8001/api';
+
+    // FAQ data (loaded inline since no dedicated FAQ API endpoint yet — uses static)
+    const faqs = [
+      { category: "Umum", items: [
+        { q: "Titipin itu apa?", a: "Jasa titip belanja dari PRJ Jakarta Fair dan event Jabodetabek ke seluruh Indonesia." },
+        { q: "Siapa di balik Titipin?", a: "Tim jajanemas.com — 30 miliar+ transaksi emas dalam 5 bulan." },
+        { q: "Bisa titip beli apa saja?", a: "Elektronik, fashion, skincare, rumah tangga, UMKM — semua yang ada di PRJ/event." },
+      ]},
+      { category: "Order & Pembayaran", items: [
+        { q: "Bagaimana cara order?", a: "Chat WA → pilih barang → transfer → kami belikan & kirimkan." },
+        { q: "Harus bayar full?", a: "Ya. Full payment sebelum pembelian." },
+        { q: "Berapa fee?", a: "Mulai Rp 50.000 (< 500rb). Lebih mahal: 5-10%." },
+      ]},
+      { category: "Pengiriman", items: [
+        { q: "Ekspedisi apa?", a: "JNE, J&T, SiCepat, AnterAja — bisa request." },
+        { q: "Berapa lama?", a: "Reguler 2-5 hari, express 1-2 hari." },
+      ]},
+      { category: "Garansi & Refund", items: [
+        { q: "Kalau sold out?", a: "Refund full atau ganti alternatif." },
+        { q: "Bisa cancel?", a: "Sebelum beli: refund - 5%. Setelah: non-refundable." },
+        { q: "Bukti beli?", a: "Foto struk + foto barang via WA. Video call untuk order > 5jt." },
+      ]},
+    ];
+
+    const container = document.getElementById('faq-content')!;
+    container.innerHTML = faqs.map(section => `
+      <div class="mb-10">
+        <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4">${section.category}</h2>
+        <div class="space-y-3">
+          ${section.items.map(item => `
+            <div class="faq-item glass rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition">
+              <button class="faq-toggle w-full px-6 py-5 text-left font-medium text-sm flex justify-between items-center gap-4">
+                ${item.q}
+                <span class="faq-icon text-slate-300 transition-transform text-xs shrink-0">▼</span>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm text-slate-500 leading-relaxed">${item.a}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    // Accordion
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item')!;
+        const content = item.querySelector('.faq-content')!;
+        const isOpen = !content.classList.contains('hidden');
+        document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('active'); i.querySelector('.faq-content')?.classList.add('hidden'); });
+        if (!isOpen) { item.classList.add('active'); content.classList.remove('hidden'); }
+      });
+    });
+  </script>
+</Layout>

@@ -1,0 +1,167 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Akun Saya — Titipin">
+  <section class="pt-24 pb-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+
+      <!-- Loading -->
+      <div id="akun-loading" class="text-center py-20">
+        <div class="shimmer w-full h-32 rounded-3xl mb-6"></div>
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="shimmer h-20 rounded-2xl"></div>
+          <div class="shimmer h-20 rounded-2xl"></div>
+          <div class="shimmer h-20 rounded-2xl"></div>
+        </div>
+      </div>
+
+      <!-- Content (hidden until loaded) -->
+      <div id="akun-content" class="hidden">
+        <!-- Profile Header -->
+        <div class="bg-gradient-to-r from-primary to-primary-dark rounded-3xl p-6 sm:p-8 text-white mb-8 shadow-lg shadow-primary/20">
+          <div class="flex items-center gap-4">
+            <div id="user-avatar" class="w-16 h-16 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center text-2xl font-bold"></div>
+            <div>
+              <h1 id="user-name" class="text-xl font-bold"></h1>
+              <p id="user-phone" class="text-red-100 text-sm"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-3 mb-8">
+          <div class="glass p-4 text-center shadow-sm rounded-2xl">
+            <p id="stat-cart" class="text-2xl font-bold text-primary">0</p>
+            <p class="text-xs text-slate-400 mt-1">Di Keranjang</p>
+          </div>
+          <div class="glass p-4 text-center shadow-sm rounded-2xl">
+            <p id="stat-active" class="text-2xl font-bold text-amber-500">0</p>
+            <p class="text-xs text-slate-400 mt-1">Aktif</p>
+          </div>
+          <div class="glass p-4 text-center shadow-sm rounded-2xl">
+            <p id="stat-done" class="text-2xl font-bold text-emerald-500">0</p>
+            <p class="text-xs text-slate-400 mt-1">Selesai</p>
+          </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="mb-8">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold">📦 Order Terbaru</h2>
+            <a href="/orders" class="text-sm text-primary font-medium hover:underline">Lihat semua →</a>
+          </div>
+          <div id="orders-list" class="space-y-3"></div>
+          <p id="orders-empty" class="hidden text-center text-slate-400 text-sm py-6">Belum ada pesanan</p>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-2 gap-3">
+          <a href="/cart" class="glass rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all text-center">
+            <span class="text-2xl">🛒</span>
+            <p class="font-semibold text-sm mt-2">Keranjang</p>
+          </a>
+          <a href="/orders" class="glass rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all text-center">
+            <span class="text-2xl">📋</span>
+            <p class="font-semibold text-sm mt-2">Riwayat Pesanan</p>
+          </a>
+          <a href="/katalog" class="glass rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all text-center">
+            <span class="text-2xl">🛍️</span>
+            <p class="font-semibold text-sm mt-2">Belanja Lagi</p>
+          </a>
+          <a href="/kalkulator" class="glass rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all text-center">
+            <span class="text-2xl">🧮</span>
+            <p class="font-semibold text-sm mt-2">Kalkulator</p>
+          </a>
+        </div>
+
+        <!-- Logout -->
+        <button id="logout-btn" class="w-full mt-6 py-3 text-sm text-red-500 font-medium hover:bg-red-50 rounded-xl transition">
+          Keluar dari Akun
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { api, isLoggedIn, getUser } from '../scripts/api';
+
+    const API_BASE = 'http://localhost:8001/api';
+    const token = localStorage.getItem('titipin-token');
+
+    if (!token) { window.location.href = '/login'; }
+
+    async function loadDashboard() {
+      try {
+        const [profileRes, cartRes, ordersRes] = await Promise.all([
+          api.getProfile(),
+          api.getCart(),
+          api.getOrders(),
+        ]);
+
+        const user = await profileRes.json();
+        const cartItems = await cartRes.json();
+        const ordersData = await ordersRes.json();
+        const orders = ordersData.data || ordersData;
+
+        // Profile
+        document.getElementById('user-avatar')!.textContent = (user.name || 'U').charAt(0);
+        document.getElementById('user-name')!.textContent = `Halo, ${user.name}! 👋`;
+        document.getElementById('user-phone')!.textContent = `📱 ${user.phone || user.email}`;
+
+        // Stats
+        document.getElementById('stat-cart')!.textContent = String(Array.isArray(cartItems) ? cartItems.length : 0);
+        const activeOrders = orders.filter((o: any) => !['delivered', 'cancelled'].includes(o.status));
+        const doneOrders = orders.filter((o: any) => o.status === 'delivered');
+        document.getElementById('stat-active')!.textContent = String(activeOrders.length);
+        document.getElementById('stat-done')!.textContent = String(doneOrders.length);
+
+        // Orders list
+        const listEl = document.getElementById('orders-list')!;
+        if (orders.length === 0) {
+          document.getElementById('orders-empty')!.classList.remove('hidden');
+        } else {
+          listEl.innerHTML = orders.slice(0, 3).map((order: any) => {
+            const statusColors: Record<string, string> = {
+              processing: 'bg-blue-100 text-blue-600',
+              buying: 'bg-violet-100 text-violet-600',
+              packing: 'bg-amber-100 text-amber-600',
+              shipping: 'bg-red-100 text-primary',
+              delivered: 'bg-emerald-100 text-emerald-600',
+              cancelled: 'bg-red-100 text-red-600',
+            };
+            return `<div class="glass rounded-2xl p-4 shadow-sm">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="font-semibold text-sm">${order.order_number}</p>
+                  <p class="text-xs text-slate-400">${order.created_at?.slice(0, 10)}</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full ${statusColors[order.status] || ''}">${order.status}</span>
+                  <p class="text-xs text-slate-400 mt-1">Rp ${Number(order.total).toLocaleString('id-ID')}</p>
+                </div>
+              </div>
+            </div>`;
+          }).join('');
+        }
+
+        // Show content
+        document.getElementById('akun-loading')!.classList.add('hidden');
+        document.getElementById('akun-content')!.classList.remove('hidden');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    loadDashboard();
+
+    document.getElementById('logout-btn')?.addEventListener('click', async () => {
+      if (!confirm('Yakin mau keluar?')) return;
+      await api.logout().catch(() => {});
+      localStorage.removeItem('titipin-token');
+      localStorage.removeItem('titipin-user');
+      localStorage.removeItem('titipin-cart');
+      window.location.href = '/login';
+    });
+  </script>
+</Layout>

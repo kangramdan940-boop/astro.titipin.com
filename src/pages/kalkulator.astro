@@ -1,0 +1,163 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../data/products';
+---
+
+<Layout title="Kalkulator Jastip — Titipin">
+  <section class="pt-28 pb-20">
+    <div class="max-w-lg mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <span class="inline-block bg-gradient-to-r from-primary to-primary-dark text-white text-xs font-bold px-4 py-1.5 rounded-full mb-4 shadow-sm">KALKULATOR</span>
+        <h1 class="text-3xl md:text-4xl font-bold">Hitung Biaya Jastip</h1>
+        <p class="text-slate-500 text-sm mt-2">Estimasi biaya sebelum order</p>
+      </div>
+
+      <div class="glass-strong rounded-3xl shadow-sm p-6 sm:p-8">
+        <!-- Events (dynamic) -->
+        <div id="step-event">
+          <p class="text-sm font-semibold text-slate-700 mb-3">1. Pilih Event</p>
+          <div id="event-list" class="space-y-2 mb-6">
+            <div class="shimmer h-20 rounded-2xl"></div>
+            <div class="shimmer h-20 rounded-2xl"></div>
+          </div>
+        </div>
+
+        <!-- Calculator form (hidden until event selected) -->
+        <div id="step-calc" class="hidden">
+          <div class="flex items-center gap-2 mb-4 pb-4 border-b border-slate-100">
+            <span id="selected-emoji" class="text-xl"></span>
+            <div><p id="selected-event" class="font-semibold text-sm"></p><p class="text-xs text-slate-400">Event dipilih</p></div>
+            <button id="change-event" class="ml-auto text-xs text-primary font-medium hover:underline">Ganti</button>
+          </div>
+          <p class="text-sm font-semibold text-slate-700 mb-3">2. Masukkan Detail</p>
+          <div class="space-y-4">
+            <div><label class="block text-sm font-medium text-slate-600 mb-1.5">Nama Barang</label><input type="text" id="calc-name" placeholder="cth: Samsung Galaxy A55" class="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"></div>
+            <div><label class="block text-sm font-medium text-slate-600 mb-1.5">Harga Barang (Rp)</label><input type="number" id="calc-price" placeholder="3500000" class="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-sm font-medium text-slate-600 mb-1.5">Jumlah</label><input type="number" id="calc-qty" value="1" min="1" class="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"></div>
+              <div><label class="block text-sm font-medium text-slate-600 mb-1.5">Ongkir (Rp)</label><input type="number" id="calc-ongkir" placeholder="35000" class="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"></div>
+            </div>
+            <button id="calc-btn" class="w-full bg-gradient-to-r from-primary to-primary-dark text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:scale-[1.01] transition-all">🧮 Hitung Estimasi</button>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div id="calc-result" class="hidden mt-6 pt-6 border-t border-slate-100">
+          <p class="text-sm font-semibold text-slate-700 mb-3">3. Hasil Estimasi</p>
+          <div class="bg-slate-50 rounded-2xl p-5 space-y-2 text-sm">
+            <div class="flex justify-between"><span class="text-slate-500">Harga barang</span><span id="r-price" class="font-medium">-</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Jumlah</span><span id="r-qty" class="font-medium">-</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Subtotal</span><span id="r-subtotal" class="font-medium">-</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Fee jastip (<span id="r-fee-pct">-</span>)</span><span id="r-fee" class="font-medium text-primary">-</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Ongkir</span><span id="r-ongkir" class="font-medium">-</span></div>
+            <div class="border-t border-slate-200 pt-3 mt-3 flex justify-between items-center"><span class="font-bold">Total Estimasi</span><span id="r-total" class="font-black text-xl text-primary">-</span></div>
+          </div>
+          <a id="calc-wa-btn" target="_blank" rel="noopener" href="#" class="flex items-center justify-center gap-2 w-full mt-4 bg-gradient-to-r from-green-500 to-emerald-500 text-white font-semibold py-4 rounded-xl shadow-lg shadow-green-500/25 hover:shadow-green-500/40 hover:scale-[1.01] transition-all">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Order via WhatsApp
+          </a>
+          <button id="calc-reset" class="w-full mt-2 text-sm text-slate-400 hover:text-slate-600 py-2 transition">Hitung ulang</button>
+        </div>
+      </div>
+
+      <!-- Fee Table -->
+      <div class="mt-8 glass-strong rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-white/30"><h3 class="font-bold text-sm">📋 Tabel Fee Jastip</h3></div>
+        <table class="w-full text-sm">
+          <tbody>
+            <tr class="border-b border-slate-50"><td class="px-6 py-3 text-slate-500">&lt; Rp 500rb</td><td class="px-6 py-3 font-semibold text-right">Rp 50.000 (flat)</td></tr>
+            <tr class="border-b border-slate-50 bg-slate-50/50"><td class="px-6 py-3 text-slate-500">Rp 500rb – 2jt</td><td class="px-6 py-3 font-semibold text-right">10%</td></tr>
+            <tr class="border-b border-slate-50"><td class="px-6 py-3 text-slate-500">Rp 2jt – 10jt</td><td class="px-6 py-3 font-semibold text-right">7%</td></tr>
+            <tr><td class="px-6 py-3 text-slate-500">&gt; Rp 10jt</td><td class="px-6 py-3 font-semibold text-right">5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ waNumber: siteConfig.waNumber }}>
+    const API = 'http://localhost:8001/api';
+    const fmt = (n) => 'Rp ' + n.toLocaleString('id-ID');
+    let selectedEvent = '';
+
+    // Load events from API
+    fetch(`${API}/events`).then(r => r.json()).then(events => {
+      const list = document.getElementById('event-list');
+      list.innerHTML = events.map(ev => `
+        <button data-event-name="${ev.name}" data-event-emoji="${ev.emoji}" class="event-btn w-full text-left p-4 rounded-2xl border-2 transition-all ${ev.status === 'active' ? 'border-primary bg-red-50' : 'border-slate-200 hover:border-slate-300 bg-white/60'}">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">${ev.emoji}</span>
+            <div class="flex-1">
+              <div class="flex items-center gap-2">
+                <p class="font-semibold text-sm">${ev.name}</p>
+                ${ev.status === 'active' ? '<span class="bg-green-100 text-green-600 text-[10px] font-bold px-2 py-0.5 rounded-full">LIVE</span>' : ''}
+                ${ev.status === 'upcoming' ? '<span class="bg-amber-100 text-amber-600 text-[10px] font-bold px-2 py-0.5 rounded-full">SEGERA</span>' : ''}
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">${ev.location}</p>
+              <p class="text-xs text-slate-400">${ev.start_date} — ${ev.end_date} • Diskon s.d ${ev.max_discount}%</p>
+            </div>
+          </div>
+        </button>
+      `).join('');
+
+      // Bind click
+      list.querySelectorAll('.event-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedEvent = btn.dataset.eventName;
+          document.getElementById('selected-event').textContent = selectedEvent;
+          document.getElementById('selected-emoji').textContent = btn.dataset.eventEmoji;
+          list.querySelectorAll('.event-btn').forEach(b => { b.classList.remove('border-primary', 'bg-red-50'); b.classList.add('border-slate-200'); });
+          btn.classList.add('border-primary', 'bg-red-50');
+          btn.classList.remove('border-slate-200');
+          document.getElementById('step-calc').classList.remove('hidden');
+          document.getElementById('calc-result').classList.add('hidden');
+        });
+      });
+
+      // Auto-select first active
+      const active = list.querySelector('.event-btn');
+      if (active) active.click();
+    });
+
+    document.getElementById('change-event').addEventListener('click', () => {
+      document.getElementById('step-calc').classList.add('hidden');
+      document.getElementById('calc-result').classList.add('hidden');
+    });
+
+    document.getElementById('calc-btn').addEventListener('click', () => {
+      const price = parseInt(document.getElementById('calc-price').value) || 0;
+      const qty = parseInt(document.getElementById('calc-qty').value) || 1;
+      const ongkir = parseInt(document.getElementById('calc-ongkir').value) || 0;
+      const name = document.getElementById('calc-name').value || 'Barang';
+      if (!price) { alert('Masukkan harga barang'); return; }
+
+      const subtotal = price * qty;
+      let feePct, fee;
+      if (price < 500000) { fee = 50000 * qty; feePct = 'flat'; }
+      else if (price <= 2000000) { fee = subtotal * 0.10; feePct = '10%'; }
+      else if (price <= 10000000) { fee = subtotal * 0.07; feePct = '7%'; }
+      else { fee = subtotal * 0.05; feePct = '5%'; }
+
+      const total = subtotal + Math.round(fee) + ongkir;
+      document.getElementById('r-price').textContent = fmt(price);
+      document.getElementById('r-qty').textContent = `x${qty}`;
+      document.getElementById('r-subtotal').textContent = fmt(subtotal);
+      document.getElementById('r-fee-pct').textContent = feePct;
+      document.getElementById('r-fee').textContent = fmt(Math.round(fee));
+      document.getElementById('r-ongkir').textContent = ongkir ? fmt(ongkir) : '—';
+      document.getElementById('r-total').textContent = fmt(total);
+      document.getElementById('calc-result').classList.remove('hidden');
+
+      const msg = `Halo Titipin!\n\nSaya mau titip beli dari ${selectedEvent}:\n• ${name} (x${qty}) — ${fmt(price)}\n• Estimasi total: ${fmt(total)}\n\nBisa dibantu?`;
+      document.getElementById('calc-wa-btn').href = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
+    });
+
+    document.getElementById('calc-reset').addEventListener('click', () => {
+      document.getElementById('calc-result').classList.add('hidden');
+      document.getElementById('calc-price').value = '';
+      document.getElementById('calc-name').value = '';
+      document.getElementById('calc-qty').value = '1';
+      document.getElementById('calc-ongkir').value = '';
+    });
+  </script>
+</Layout>

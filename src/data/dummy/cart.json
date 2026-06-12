@@ -1,0 +1,22 @@
+[
+  {
+    "id": "cart-001",
+    "productId": "samsung-a55",
+    "name": "Samsung Galaxy A55",
+    "price": 3500000,
+    "fee": 245000,
+    "quantity": 1,
+    "notes": "Warna hitam",
+    "emoji": "📱"
+  },
+  {
+    "id": "cart-002",
+    "productId": "skintific-bundle",
+    "name": "Skintific Bundle 5in1",
+    "price": 185000,
+    "fee": 50000,
+    "quantity": 2,
+    "notes": "",
+    "emoji": "🧴"
+  }
+]

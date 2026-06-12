@@ -1,0 +1,7 @@
+[
+  { "id": "elektronik", "name": "Elektronik", "emoji": "📱" },
+  { "id": "fashion", "name": "Fashion", "emoji": "👟" },
+  { "id": "skincare", "name": "Skincare", "emoji": "🧴" },
+  { "id": "rumah-tangga", "name": "Rumah Tangga", "emoji": "🏠" },
+  { "id": "umkm", "name": "UMKM", "emoji": "🎨" }
+]

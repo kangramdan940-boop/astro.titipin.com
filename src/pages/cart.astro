@@ -1,0 +1,182 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteConfig, formatPrice, getWaLink } from '../data/products';
+---
+
+<Layout title="Keranjang — Titipin">
+  <section class="pt-24 pb-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold">🛒 Keranjang</h1>
+          <p class="text-slate-500 text-sm mt-1" id="cart-count">0 item</p>
+        </div>
+        <a href="/katalog" class="text-sm text-primary font-medium hover:underline">+ Tambah</a>
+      </div>
+
+      <!-- Empty state -->
+      <div id="cart-empty" class="text-center py-16 hidden">
+        <span class="text-5xl mb-4 block">🛒</span>
+        <p class="text-slate-400 mb-4">Keranjang masih kosong</p>
+        <a href="/katalog" class="inline-block bg-gradient-to-r from-primary to-primary-dark text-white font-semibold px-6 py-3 rounded-full shadow-lg shadow-primary/25">Mulai Belanja</a>
+      </div>
+
+      <!-- Cart content -->
+      <div id="cart-content" class="hidden">
+        <div class="space-y-3 mb-8" id="cart-items"></div>
+
+        <!-- Summary -->
+        <div class="glass-strong rounded-3xl p-6 shadow-sm mb-6">
+          <h3 class="font-bold mb-4">Ringkasan</h3>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between"><span class="text-slate-500">Subtotal</span><span id="sum-subtotal" class="font-medium">-</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Fee jastip</span><span id="sum-fee" class="font-medium">-</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Estimasi ongkir</span><span class="font-medium text-slate-400">Dihitung saat checkout</span></div>
+            <div class="border-t border-slate-200 pt-3 mt-3 flex justify-between">
+              <span class="font-bold">Total</span>
+              <span id="sum-total" class="font-bold text-lg text-primary">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkout -->
+        <a id="checkout-btn" href="#" class="flex items-center justify-center gap-3 w-full bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-green-500/25 hover:shadow-green-500/40 hover:scale-[1.02] transition-all text-lg">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Checkout via WhatsApp
+        </a>
+        <p class="text-center text-xs text-slate-400 mt-3">Kami konfirmasi ketersediaan & kirim invoice final</p>
+      </div>
+
+    </div>
+  </section>
+
+  <script define:vars={{ waNumber: siteConfig.waNumber }}>
+    const fmt = (n) => 'Rp ' + n.toLocaleString('id-ID');
+    const token = localStorage.getItem('titipin-token');
+    const API = 'http://localhost:8001/api';
+
+    function getFee(price) {
+      if (price < 500000) return 50000;
+      if (price <= 2000000) return price * 0.10;
+      if (price <= 10000000) return price * 0.07;
+      return price * 0.05;
+    }
+
+    async function getCartItems() {
+      if (token) {
+        const res = await fetch(`${API}/cart`, { headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/json' } });
+        if (res.ok) {
+          const items = await res.json();
+          return items.map(item => ({
+            id: item.id,
+            productId: item.product_id,
+            name: item.product?.name || 'Produk',
+            price: item.product?.price || 0,
+            emoji: item.product?.emoji || '📦',
+            quantity: item.quantity,
+            notes: item.notes || '',
+          }));
+        }
+      }
+      return JSON.parse(localStorage.getItem('titipin-cart') || '[]');
+    }
+
+    async function render() {
+      const cart = await getCartItems();
+      const emptyEl = document.getElementById('cart-empty');
+      const contentEl = document.getElementById('cart-content');
+      const itemsEl = document.getElementById('cart-items');
+      const countEl = document.getElementById('cart-count');
+
+      countEl.textContent = cart.length + ' item';
+
+      if (cart.length === 0) {
+        emptyEl.classList.remove('hidden');
+        contentEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      contentEl.classList.remove('hidden');
+
+      let subtotal = 0;
+      let totalFee = 0;
+
+      itemsEl.innerHTML = cart.map((item, i) => {
+        const fee = getFee(item.price) * item.quantity;
+        subtotal += item.price * item.quantity;
+        totalFee += fee;
+        const itemId = token ? item.id : i;
+        return `
+          <div class="glass rounded-2xl p-4 shadow-sm">
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 bg-gradient-to-br from-red-50 to-rose-50 rounded-xl flex items-center justify-center shrink-0">
+                <span class="text-2xl">${item.emoji || '📦'}</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-semibold text-sm">${item.name}</h3>
+                <div class="flex items-center gap-3 mt-1">
+                  <p class="text-primary font-bold text-sm">${fmt(item.price)}</p>
+                  <span class="text-xs text-slate-300">|</span>
+                  <p class="text-xs text-slate-400">Fee: ${fmt(Math.round(getFee(item.price)))}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="window.updateQty(${itemId}, ${item.quantity - 1})" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-200 transition text-sm">−</button>
+                <span class="text-sm font-semibold w-5 text-center">${item.quantity}</span>
+                <button onclick="window.updateQty(${itemId}, ${item.quantity + 1})" class="w-7 h-7 rounded-full bg-red-100 flex items-center justify-center text-primary hover:bg-red-200 transition text-sm">+</button>
+                <button onclick="window.removeItem(${itemId})" class="w-7 h-7 rounded-full bg-red-50 flex items-center justify-center text-red-400 hover:bg-red-100 transition text-sm ml-1">✕</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const total = subtotal + Math.round(totalFee);
+      document.getElementById('sum-subtotal').textContent = fmt(subtotal);
+      document.getElementById('sum-fee').textContent = fmt(Math.round(totalFee));
+      document.getElementById('sum-total').textContent = fmt(total);
+
+      const msg = `Halo Titipin! Saya mau checkout:\n${cart.map(i => `• ${i.name} (x${i.quantity}) — ${fmt(i.price)}`).join('\n')}\n\nTotal: ${fmt(total)}`;
+      document.getElementById('checkout-btn').href = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
+    }
+
+    window.updateQty = async function(id, newQty) {
+      if (token) {
+        if (newQty <= 0) { await fetch(`${API}/cart/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } }); }
+        else { await fetch(`${API}/cart/${id}`, { method: 'PUT', headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ quantity: newQty }) }); }
+      } else {
+        const cart = JSON.parse(localStorage.getItem('titipin-cart') || '[]');
+        if (newQty <= 0) { cart.splice(id, 1); }
+        else { cart[id].quantity = newQty; }
+        localStorage.setItem('titipin-cart', JSON.stringify(cart));
+        updateBadge();
+      }
+      render();
+    };
+
+    window.removeItem = async function(id) {
+      if (token) {
+        await fetch(`${API}/cart/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } });
+      } else {
+        const cart = JSON.parse(localStorage.getItem('titipin-cart') || '[]');
+        cart.splice(id, 1);
+        localStorage.setItem('titipin-cart', JSON.stringify(cart));
+        updateBadge();
+      }
+      render();
+    };
+
+    function updateBadge() {
+      const cart = JSON.parse(localStorage.getItem('titipin-cart') || '[]');
+      const count = cart.reduce((s, item) => s + (item.quantity || 1), 0);
+      document.querySelectorAll('[data-cart-count]').forEach(b => {
+        b.textContent = String(count);
+        b.classList.toggle('hidden', count === 0);
+      });
+    }
+
+    render();
+  </script>
+</Layout>

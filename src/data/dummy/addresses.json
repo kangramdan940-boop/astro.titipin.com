@@ -1,0 +1,24 @@
+[
+  {
+    "id": "addr-001",
+    "label": "Rumah",
+    "name": "Kak Rina",
+    "phone": "081234567890",
+    "address": "Jl. Mawar No. 10, RT 03/RW 05",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "postalCode": "60123",
+    "isDefault": true
+  },
+  {
+    "id": "addr-002",
+    "label": "Kantor",
+    "name": "Rina Wijaya",
+    "phone": "081234567890",
+    "address": "Gedung ABC Lt. 5, Jl. Sudirman No. 100",
+    "city": "Surabaya",
+    "province": "Jawa Timur",
+    "postalCode": "60200",
+    "isDefault": false
+  }
+]

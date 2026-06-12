@@ -1,0 +1,26 @@
+[
+  {
+    "id": "notif-001",
+    "type": "order",
+    "title": "Order ORD-002 sedang dikirim",
+    "message": "Pesanan Sony WH-1000XM5 sudah dikirim via J&T. Resi: JT0987654321",
+    "date": "2026-06-13",
+    "read": false
+  },
+  {
+    "id": "notif-002",
+    "type": "promo",
+    "title": "Flash Sale PRJ Hari Ini! 🔥",
+    "message": "Diskon tambahan 10% untuk elektronik. Berlaku hari ini saja.",
+    "date": "2026-06-11",
+    "read": false
+  },
+  {
+    "id": "notif-003",
+    "type": "order",
+    "title": "Order ORD-001 sudah sampai",
+    "message": "Nike Air Max 90 sudah diterima. Terima kasih!",
+    "date": "2026-06-10",
+    "read": true
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "siteName": "Titipin",
+  "tagline": "Mau apa? Titipin aja!",
+  "description": "Jasa titip belanja terpercaya dari PRJ Jakarta Fair 2026 & Jabodetabek ke seluruh Indonesia.",
+  "url": "https://titipin.com",
+  "waNumber": "6282126357645",
+  "instagram": "titipin.id",
+  "email": "halo@titipin.com",
+  "event": {
+    "name": "PRJ Jakarta Fair 2026",
+    "startDate": "2026-06-11",
+    "endDate": "2026-07-12",
+    "location": "JIEXPO Kemayoran, Jakarta",
+    "totalBooths": 2800,
+    "maxDiscount": 50,
+    "duration": 32
+  },
+  "pricing": [
+    { "range": "< Rp 500rb", "fee": "Rp 50.000 (flat)" },
+    { "range": "Rp 500rb – 2jt", "fee": "10%" },
+    { "range": "Rp 2jt – 10jt", "fee": "7%" },
+    { "range": "> Rp 10jt", "fee": "5%" }
+  ],
+  "expeditions": ["JNE", "J&T", "SiCepat", "AnterAja", "Ninja Express"],
+  "stats": {
+    "transactions": "30M+",
+    "booths": "2800+",
+    "maxDiscount": "50%"
+  }
+}

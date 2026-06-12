@@ -1,0 +1,98 @@
+[
+  {
+    "id": "samsung-a55",
+    "name": "Samsung Galaxy A55",
+    "price": 3500000,
+    "originalPrice": 4200000,
+    "category": "elektronik",
+    "emoji": "📱",
+    "gradient": "from-cyan-400 to-blue-500",
+    "description": "Samsung Galaxy A55 5G, Super AMOLED 6.6\", kamera 50MP OIS, baterai 5000mAh. Harga PRJ jauh lebih murah!",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "waMessage": "Halo Titipin! Saya mau titip beli Samsung Galaxy A55 dari PRJ. Masih ready?"
+  },
+  {
+    "id": "lenovo-ideapad",
+    "name": "Lenovo IdeaPad Slim 3",
+    "price": 7200000,
+    "originalPrice": 8999000,
+    "category": "elektronik",
+    "emoji": "💻",
+    "gradient": "from-violet-400 to-purple-500",
+    "description": "Laptop AMD Ryzen 5, RAM 8GB, SSD 512GB. Cocok kerja & kuliah. Garansi resmi Lenovo.",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "waMessage": "Halo Titipin! Saya mau titip beli Lenovo IdeaPad Slim 3 dari PRJ."
+  },
+  {
+    "id": "sony-xm5",
+    "name": "Sony WH-1000XM5",
+    "price": 3800000,
+    "originalPrice": 4999000,
+    "category": "elektronik",
+    "emoji": "🎧",
+    "gradient": "from-amber-400 to-orange-500",
+    "description": "Headphone wireless ANC terbaik. 30 jam battery, USB-C. Hemat Rp 1.2 juta dari harga normal!",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "waMessage": "Halo Titipin! Saya mau titip beli Sony WH-1000XM5 dari PRJ."
+  },
+  {
+    "id": "nike-airmax90",
+    "name": "Nike Air Max 90",
+    "price": 1200000,
+    "originalPrice": 1899000,
+    "category": "fashion",
+    "emoji": "👟",
+    "gradient": "from-rose-400 to-red-500",
+    "description": "Sepatu iconic Nike Air Max 90. Original 100% dari booth resmi Nike PRJ. Berbagai ukuran tersedia.",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "waMessage": "Halo Titipin! Saya mau titip beli Nike Air Max 90 dari PRJ. Size: "
+  },
+  {
+    "id": "skintific-bundle",
+    "name": "Skintific Bundle 5in1",
+    "price": 185000,
+    "originalPrice": 350000,
+    "category": "skincare",
+    "emoji": "🧴",
+    "gradient": "from-pink-400 to-fuchsia-500",
+    "description": "Paket lengkap: Cleanser + Toner + Serum + Moisturizer + Sunscreen. Viral TikTok, harga setengah!",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "waMessage": "Halo Titipin! Saya mau titip beli Skintific Bundle 5in1 dari PRJ."
+  },
+  {
+    "id": "tcl-tv55",
+    "name": "TCL 55\" Smart TV 4K",
+    "price": 4500000,
+    "originalPrice": 6299000,
+    "category": "rumah-tangga",
+    "emoji": "📺",
+    "gradient": "from-blue-400 to-indigo-500",
+    "description": "Smart TV 55\" 4K UHD, Google TV built-in, Dolby Audio. Hemat hampir 2 juta!",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "waMessage": "Halo Titipin! Saya mau titip beli TCL 55 inch Smart TV dari PRJ. Kirim ke: "
+  },
+  {
+    "id": "philips-airfryer",
+    "name": "Philips Air Fryer HD9200",
+    "price": 899000,
+    "originalPrice": 1399000,
+    "category": "rumah-tangga",
+    "emoji": "🍳",
+    "gradient": "from-emerald-400 to-teal-500",
+    "description": "Air Fryer 4.1L, Rapid Air technology. Goreng tanpa minyak. Garansi resmi 2 tahun.",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "waMessage": "Halo Titipin! Saya mau titip beli Philips Air Fryer HD9200 dari PRJ."
+  },
+  {
+    "id": "amazfit-gts4",
+    "name": "Amazfit GTS 4 Mini",
+    "price": 950000,
+    "originalPrice": 1499000,
+    "category": "elektronik",
+    "emoji": "⌚",
+    "gradient": "from-sky-400 to-cyan-500",
+    "description": "Smartwatch AMOLED, GPS, SpO2, 120+ sport modes. Battery 15 hari. Ringan & stylish.",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "waMessage": "Halo Titipin! Saya mau titip beli Amazfit GTS 4 Mini dari PRJ. Warna: "
+  }
+]

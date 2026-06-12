@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Daftar — Titipin">
+  <section class="pt-24 pb-20 min-h-screen flex items-center">
+    <div class="max-w-sm mx-auto px-4 sm:px-6 w-full">
+
+      <div class="text-center mb-8">
+        <a href="/" class="text-3xl font-black bg-gradient-to-r from-primary to-primary-dark bg-clip-text text-transparent">titipin</a>
+        <p class="text-slate-500 text-sm mt-2">Buat akun baru — cepat & mudah</p>
+      </div>
+
+      <div class="glass-strong rounded-3xl shadow-sm p-6 sm:p-8">
+        <form id="form-register" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">Nama</label>
+            <input type="text" id="reg-name" placeholder="Nama lengkap" class="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition" required>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">Nomor WhatsApp</label>
+            <div class="flex">
+              <span class="inline-flex items-center px-3 bg-slate-50 border border-r-0 border-slate-200 rounded-l-xl text-sm text-slate-500">+62</span>
+              <input type="tel" id="reg-phone" placeholder="81234567890" class="flex-1 px-4 py-3 border border-slate-200 rounded-r-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition" required>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">Email</label>
+            <input type="email" id="reg-email" placeholder="nama@email.com" class="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition" required>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">Buat PIN (6 digit angka)</label>
+            <input type="password" id="reg-pin" placeholder="••••••" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" class="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm tracking-[0.5em] text-center text-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition" required>
+            <p class="text-xs text-slate-400 mt-1">PIN untuk login. Harus 6 digit angka.</p>
+          </div>
+          <div id="reg-error" class="hidden text-sm text-red-500 text-center bg-red-50 py-2 rounded-lg"></div>
+          <button type="submit" id="reg-btn" class="w-full bg-gradient-to-r from-primary to-primary-dark text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:scale-[1.01] transition-all">
+            Daftar
+          </button>
+        </form>
+
+        <div class="relative my-6">
+          <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200"></div></div>
+          <div class="relative flex justify-center"><span class="bg-white px-3 text-xs text-slate-400">Sudah punya akun?</span></div>
+        </div>
+
+        <a href="/login" class="block w-full text-center border-2 border-slate-200 text-slate-600 font-semibold py-3 rounded-xl hover:border-primary hover:text-primary transition">
+          Masuk
+        </a>
+      </div>
+
+      <p class="text-center text-xs text-slate-400 mt-6">Dengan mendaftar, Anda menyetujui Syarat & Ketentuan kami.</p>
+    </div>
+  </section>
+
+  <script>
+    const API = 'http://localhost:8001/api';
+
+    document.getElementById('form-register')!.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('reg-btn') as HTMLButtonElement;
+      const errorEl = document.getElementById('reg-error')!;
+      errorEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Memproses...';
+
+      const phone = (document.getElementById('reg-phone') as HTMLInputElement).value;
+
+      try {
+        const res = await fetch(`${API}/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: (document.getElementById('reg-name') as HTMLInputElement).value,
+            phone: '0' + phone,
+            email: (document.getElementById('reg-email') as HTMLInputElement).value,
+            pin: (document.getElementById('reg-pin') as HTMLInputElement).value,
+          }),
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          const msg = data.message || Object.values(data.errors || {}).flat().join(', ') || 'Registrasi gagal';
+          errorEl.textContent = msg;
+          errorEl.classList.remove('hidden');
+          return;
+        }
+
+        localStorage.setItem('titipin-token', data.token);
+        localStorage.setItem('titipin-user', JSON.stringify(data.user));
+        window.location.href = '/akun';
+      } catch {
+        errorEl.textContent = 'Tidak bisa terhubung ke server';
+        errorEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Daftar';
+      }
+    });
+  </script>
+</Layout>

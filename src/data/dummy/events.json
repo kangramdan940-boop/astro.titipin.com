@@ -1,0 +1,32 @@
+[
+  {
+    "id": "prj-2026",
+    "name": "PRJ Jakarta Fair 2026",
+    "location": "JIEXPO Kemayoran, Jakarta",
+    "startDate": "2026-06-11",
+    "endDate": "2026-07-12",
+    "status": "active",
+    "maxDiscount": 50,
+    "emoji": "🎪"
+  },
+  {
+    "id": "nike-warehouse-2026",
+    "name": "Nike Warehouse Sale",
+    "location": "ICE BSD, Tangerang",
+    "startDate": "2026-07-20",
+    "endDate": "2026-07-27",
+    "status": "upcoming",
+    "maxDiscount": 70,
+    "emoji": "👟"
+  },
+  {
+    "id": "jakarta-great-sale-2026",
+    "name": "Jakarta Great Sale 2026",
+    "location": "Mall seluruh Jakarta",
+    "startDate": "2026-08-01",
+    "endDate": "2026-08-31",
+    "status": "upcoming",
+    "maxDiscount": 80,
+    "emoji": "🛍️"
+  }
+]
